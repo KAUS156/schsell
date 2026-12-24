@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Priyam International School</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="admin-body">
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="admin-login">
+    <div class="login-card">
+      <h1>🔐 Admin Login</h1>
+      <p class="subtitle">Priyam International School</p>
+      
+      <div id="login-alert"></div>
+
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="login-username" required placeholder="admin" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">Login to Dashboard</button>
+      </form>
+      <p style="text-align:center; margin-top:20px; font-size:0.85rem; color:#64748b;">
+        Default: <strong>admin</strong> / <strong>admin123</strong>
+      </p>
+      <p style="text-align:center; margin-top:10px;">
+        <a href="index.html" style="color:var(--primary);">← Back to Website</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="admin-layout" style="display:none;">
+    <aside class="admin-sidebar">
+      <div class="logo">
+        <div class="logo-icon">PIS</div>
+        <span>Admin Panel</span>
+      </div>
+      <nav class="admin-menu">
+        <a href="#" class="active" data-section="dashboard" onclick="showSection('dashboard')">📊 Dashboard</a>
+        <a href="#" data-section="site" onclick="showSection('site')">🏫 Site Settings</a>
+        <a href="#" data-section="hero" onclick="showSection('hero')">🏠 Hero Section</a>
+        <a href="#" data-section="about" onclick="showSection('about')">ℹ️ About Us</a>
+        <a href="#" data-section="academics" onclick="showSection('academics')">📚 Academics</a>
+        <a href="#" data-section="admissions" onclick="showSection('admissions')">📝 Admissions</a>
+        <a href="#" data-section="faculty" onclick="showSection('faculty')">👨‍🏫 Faculty</a>
+        <a href="#" data-section="gallery" onclick="showSection('gallery')">🖼️ Gallery</a>
+        <a href="#" data-section="news" onclick="showSection('news')">📰 News & Events</a>
+        <a href="#" data-section="contact" onclick="showSection('contact')">📞 Contact</a>
+        <a href="#" data-section="enquiries" onclick="showSection('enquiries')">📨 Contact Enquiries</a>
+        <a href="#" data-section="admission-queries" onclick="showSection('admission-queries')">💬 Admission Queries</a>
+        <a href="#" data-section="online-admissions" onclick="showSection('online-admissions')">📝 Online Admissions</a>
+        <a href="#" data-section="password" onclick="showSection('password')">🔑 Change Password</a>
+        <a href="index.html" target="_blank">🌐 View Website</a>
+        <a href="#" onclick="logout()" style="color:#f87171;">🚪 Logout</a>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <div id="admin-alert"></div>
+
+      <!-- DASHBOARD HOME -->
+      <div id="section-dashboard" class="admin-section">
+        <div class="admin-header">
+          <h1>Dashboard Overview</h1>
+          <button class="btn btn-primary btn-sm" onclick="location.href='index.html'" target="_blank">View Live Site</button>
+        </div>
+        <div class="dashboard-stats" id="dash-stats"></div>
+        <div class="admin-card">
+          <h2>Quick Actions</h2>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="showSection('online-admissions')">📝 Online Admissions</button>
+            <button class="btn btn-primary btn-sm" onclick="showSection('admission-queries')">💬 Admission Queries</button>
+            <button class="btn btn-primary btn-sm" onclick="showSection('news')">➕ Add News</button>
+            <button class="btn btn-primary btn-sm" onclick="showSection('faculty')">➕ Add Faculty</button>
+            <button class="btn btn-secondary btn-sm" onclick="resetData()">🔄 Reset All Data</button>
+          </div>
+        </div>
+        <div class="admin-card">
+          <h2>Recent Enquiries</h2>
+          <div id="recent-enquiries">No enquiries yet.</div>
+        </div>
+      </div>
+
+      <!-- SITE SETTINGS -->
+      <div id="section-site" class="admin-section" style="display:none;">
+        <div class="admin-header"><h1>Site Settings</h1></div>
+        <div class="admin-card">
+          <form id="form-site" onsubmit="saveSite(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>School Name</label>
+                <input type="text" id="site-name" required />
+              </div>
+              <div class="form-group">
+                <label>Logo Text (short)</label>
+                <input type="text" id="site-logo" maxlength="5" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Tagline</label>
+              <input type="text" id="site-tagline" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="text" id="site-phone" />
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="site-email" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Full Address</label>
+              <input type="text" id="site-address" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Facebook URL</label>
+                <input type="text" id="site-facebook" />
+              </div>
+              <div class="form-group">
+                <label>Instagram URL</label>
+                <input type="text" id="site-instagram" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">💾 Save Site Settings</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- HERO -->
+      <div id="section-hero" class="admin-section" style="display:none;">
+        <div class="admin-header"><h1>Hero Section</h1></div>
+        <div class="admin-card">
+          <form id="form-hero" onsubmit="saveHero(event)">
+            <div class="form-group">
+              <label>Main Title</label>
+              <input type="text" id="hero-title" required />
+            </div>
+            <div class="form-group">
+              <label>Subtitle</label>
+              <input type="text" id="hero-subtitle" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Button Text</label>
+                <input type="text" id="hero-btn-text" />
+              </div>
+              <div class="form-group">
+                <label>Button Link</label>
+                <input type="text" id="hero-btn-link" placeholder="#admissions" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Background Image URL</label>
+              <input type="text" id="hero-bg-image" placeholder="https://example.com/school-photo.jpg" />
+              <small style="color:#64748b; display:block; margin-top:6px;">
+                Image ka full URL paste karo (Google Drive, Imgur, ya apni hosting se). Khali chhodoge to gradient background rahega.
+              </small>
+            </div>
+            <div id="hero-image-preview" style="margin:15px 0; display:none;">
+              <p style="font-size:0.9rem; margin-bottom:8px; color:#64748b;">Preview:</p>
+              <img id="hero-preview-img" src="" alt="Hero preview" style="max-width:100%; max-height:180px; border-radius:10px; object-fit:cover;" />
+            </div>
+            <button type="submit" class="btn btn-primary">💾 Save Hero</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <div id="section-about" class="admin-section" style="display:none;">
+        <div class="admin-header"><h1>About Us</h1></div>
+        <div class="admin-card">
+          <form id="form-about" onsubmit="saveAbout(event)">
+            <div class="form-group">
+              <label>Section Title</label>
+              <input type="text" id="about-title" />
+            </div>
+            <div class="form-group">
+              <label>About Content</label>
+              <textarea id="about-content" rows="5"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Mission</label>
+              <textarea id="about-mission" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Vision</label>
+              <textarea id="about-vision" rows="2"></textarea>
+            </div>
+            <h3 style="margin:20px 0 10px;">Statistics (one per line: Number | Label)</h3>
+            <div class="form-group">
+              <textarea id="about-stats" rows="4" placeholder="2500+ | Students&#10;120+ | Teachers"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">💾 Save About</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ACADEMICS -->
+      <div id="section-academics" class="admin-section" style="display:none;">
+        <div class="admin-header">
+          <h1>Academics / Courses</h1>
+          <button class="btn btn-add btn-sm" onclick="openCourseModal()">➕ Add Course</button>
+        </div>
+        <div class="admin-card">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Icon</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="courses-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMISSIONS -->
+      <div id="section-admissions" class="admin-section" style="display:none;">
+        <div class="admin-header"><h1>Admissions</h1></div>
+        <div class="admin-card">
+          <form id="form-admissions" onsubmit="saveAdmissions(event)">
+            <div class="form-group">
+              <label>Title</label>
+              <input type="text" id="adm-title" />
+            </div>
+            <div class="form-group">
+              <label>Content</label>
+              <textarea id="adm-content" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Fee Note</label>
+              <input type="text" id="adm-fee" />
+            </div>
+            <h3 style="margin:20px 0 10px;">Steps (one per line: StepNo | Title | Description)</h3>
+            <div class="form-group">
+              <textarea id="adm-steps" rows="5"></textarea>
+            </div>
+            <h3 style="margin:20px 0 10px;">Documents (comma separated)</h3>
+            <div class="form-group">
+              <input type="text" id="adm-docs" />
+            </div>
+            <button type="submit" class="btn btn-primary">💾 Save Admissions</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- FACULTY -->
+      <div id="section-faculty" class="admin-section" style="display:none;">
+        <div class="admin-header">
+          <h1>Faculty Members</h1>
+          <button class="btn btn-add btn-sm" onclick="openFacultyModal()">➕ Add Faculty</button>
+        </div>
+        <div class="admin-card">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Qualification</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="faculty-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- GALLERY -->
+      <div id="section-gallery" class="admin-section" style="display:none;">
+        <div class="admin-header">
+          <h1>Gallery</h1>
+          <button class="btn btn-add btn-sm" onclick="openGalleryModal()">➕ Add Image</button>
+        </div>
+        <div class="admin-card">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Image URL</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="gallery-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- NEWS -->
+      <div id="section-news" class="admin-section" style="display:none;">
+        <div class="admin-header">
+          <h1>News & Events</h1>
+          <button class="btn btn-add btn-sm" onclick="openNewsModal()">➕ Add News</button>
+        </div>
+        <div class="admin-card">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Title</th>
+                <th>Excerpt</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="news-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div id="section-contact" class="admin-section" style="display:none;">
+        <div class="admin-header"><h1>Contact Settings</h1></div>
+        <div class="admin-card">
+          <form id="form-contact" onsubmit="saveContact(event)">
+            <div class="form-group">
+              <label>Section Title</label>
+              <input type="text" id="contact-title" />
+            </div>
+            <div class="form-group">
+              <label>Subtitle</label>
+              <input type="text" id="contact-subtitle" />
+            </div>
+            <div class="form-group">
+              <label>Working Hours</label>
+              <input type="text" id="contact-hours" />
+            </div>
+            <button type="submit" class="btn btn-primary">💾 Save Contact</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ENQUIRIES -->
+      <div id="section-enquiries" class="admin-section" style="display:none;">
+        <div class="admin-header"><h1>Contact Enquiries</h1></div>
+        <div class="admin-card">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Message</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="enquiries-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMISSION QUERIES -->
+      <div id="section-admission-queries" class="admin-section" style="display:none;">
+        <div class="admin-header">
+          <h1>Admission Queries</h1>
+          <button class="btn btn-secondary btn-sm" onclick="if(confirm('Clear all admission queries?')){localStorage.setItem('priyam_admission_queries','[]');renderAdmissionQueriesTable();renderDashboard();}">Clear All</button>
+        </div>
+        <div class="admin-card">
+          <p style="color:#64748b; margin-bottom:16px; font-size:0.9rem;">Queries submitted from the website Admission Query form.</p>
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Parent</th>
+                  <th>Phone</th>
+                  <th>Email</th>
+                  <th>Child</th>
+                  <th>Class</th>
+                  <th>Session</th>
+                  <th>Query</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admission-queries-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ONLINE ADMISSIONS -->
+      <div id="section-online-admissions" class="admin-section" style="display:none;">
+        <div class="admin-header">
+          <h1>Online Admission Applications</h1>
+          <button class="btn btn-secondary btn-sm" onclick="if(confirm('Clear all online admission applications?')){localStorage.setItem('priyam_admissions','[]');renderOnlineAdmissionsTable();renderDashboard();}">Clear All</button>
+        </div>
+        <div class="admin-card">
+          <p style="color:#64748b; margin-bottom:16px; font-size:0.9rem;">Full applications submitted from the Online Admission form. Click <strong>View</strong> for complete details.</p>
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Student</th>
+                  <th>Class</th>
+                  <th>DOB</th>
+                  <th>Parent</th>
+                  <th>Phone</th>
+                  <th>Email</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="online-admissions-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PASSWORD -->
+      <div id="section-password" class="admin-section" style="display:none;">
+        <div class="admin-header"><h1>Change Password</h1></div>
+        <div class="admin-card">
+          <form onsubmit="changePassword(event)">
+            <div class="form-group">
+              <label>Current Password</label>
+              <input type="password" id="curr-pass" required />
+            </div>
+            <div class="form-group">
+              <label>New Username</label>
+              <input type="text" id="new-user" />
+            </div>
+            <div class="form-group">
+              <label>New Password</label>
+              <input type="password" id="new-pass" required />
+            </div>
+            <div class="form-group">
+              <label>Confirm New Password</label>
+              <input type="password" id="confirm-pass" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Update Credentials</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODALS -->
+  <!-- Course Modal -->
+  <div class="modal" id="course-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="course-modal-title">Add Course</h3>
+        <button class="modal-close" onclick="closeModal('course-modal')">×</button>
+      </div>
+      <form onsubmit="saveCourse(event)">
+        <input type="hidden" id="course-id" />
+        <div class="form-group">
+          <label>Icon (emoji)</label>
+          <input type="text" id="course-icon" placeholder="📚" />
+        </div>
+        <div class="form-group">
+          <label>Title *</label>
+          <input type="text" id="course-title" required />
+        </div>
+        <div class="form-group">
+          <label>Description *</label>
+          <textarea id="course-desc" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Course</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Faculty Modal -->
+  <div class="modal" id="faculty-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="faculty-modal-title">Add Faculty</h3>
+        <button class="modal-close" onclick="closeModal('faculty-modal')">×</button>
+      </div>
+      <form onsubmit="saveFaculty(event)">
+        <input type="hidden" id="faculty-id" />
+        <div class="form-group">
+          <label>Name *</label>
+          <input type="text" id="faculty-name" required />
+        </div>
+        <div class="form-group">
+          <label>Position *</label>
+          <input type="text" id="faculty-position" required />
+        </div>
+        <div class="form-group">
+          <label>Qualification</label>
+          <input type="text" id="faculty-qual" />
+        </div>
+        <div class="form-group">
+          <label>Bio</label>
+          <textarea id="faculty-bio" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Image URL (optional)</label>
+          <input type="text" id="faculty-image" placeholder="https://..." />
+        </div>
+        <button type="submit" class="btn btn-primary">Save Faculty</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Gallery Modal -->
+  <div class="modal" id="gallery-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="gallery-modal-title">Add Gallery Image</h3>
+        <button class="modal-close" onclick="closeModal('gallery-modal')">×</button>
+      </div>
+      <form onsubmit="saveGallery(event)">
+        <input type="hidden" id="gallery-id" />
+        <div class="form-group">
+          <label>Title *</label>
+          <input type="text" id="gallery-title" required />
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" id="gallery-category" placeholder="Events, Sports, Campus..." />
+        </div>
+        <div class="form-group">
+          <label>Image URL (optional)</label>
+          <input type="text" id="gallery-url" placeholder="https://..." />
+        </div>
+        <button type="submit" class="btn btn-primary">Save Image</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- News Modal -->
+  <div class="modal" id="news-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="news-modal-title">Add News / Event</h3>
+        <button class="modal-close" onclick="closeModal('news-modal')">×</button>
+      </div>
+      <form onsubmit="saveNews(event)">
+        <input type="hidden" id="news-id" />
+        <div class="form-group">
+          <label>Title *</label>
+          <input type="text" id="news-title-input" required />
+        </div>
+        <div class="form-group">
+          <label>Date *</label>
+          <input type="date" id="news-date" required />
+        </div>
+        <div class="form-group">
+          <label>Short Excerpt</label>
+          <textarea id="news-excerpt" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Full Content</label>
+          <textarea id="news-content" rows="4"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Save News</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Online Admission Modal -->
+  <div class="modal" id="admission-view-modal">
+    <div class="modal-content" style="max-width:640px;">
+      <div class="modal-header">
+        <h3>Admission Application Details</h3>
+        <button class="modal-close" onclick="closeModal('admission-view-modal')">×</button>
+      </div>
+      <div id="admission-view-body" style="font-size:0.95rem; line-height:1.7;"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
