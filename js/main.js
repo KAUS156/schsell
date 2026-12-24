@@ -242,6 +242,7 @@ function handleContactSubmit(e) {
   alert(`Thank you ${name}! Your message has been received. We will contact you soon.`);
   form.reset();
 }
+<<<<<<< HEAD
 
 // ========== ADMISSION FORMS ==========
 
@@ -323,3 +324,5 @@ function handleOnlineAdmission(e) {
   alert(`Thank you! Admission application for ${fd.get("studentName")} has been submitted successfully. We will contact you for the next steps.`);
   form.reset();
 }
+=======
+>>>>>>> a829100b396a3275704ae0fe9760ec72fdca557a

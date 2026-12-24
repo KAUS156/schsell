@@ -63,8 +63,11 @@ function showSection(name) {
   if (name === "gallery") renderGalleryTable();
   if (name === "news") renderNewsTable();
   if (name === "enquiries") renderEnquiriesTable();
+<<<<<<< HEAD
   if (name === "admission-queries") renderAdmissionQueriesTable();
   if (name === "online-admissions") renderOnlineAdmissionsTable();
+=======
+>>>>>>> a829100b396a3275704ae0fe9760ec72fdca557a
 }
 
 function loadAllForms() {
@@ -493,10 +496,17 @@ function renderEnquiriesTable() {
   tbody.innerHTML = enquiries.map(e => `
     <tr>
       <td>${new Date(e.date).toLocaleDateString("en-IN")}</td>
+<<<<<<< HEAD
       <td><strong>${esc(e.name)}</strong></td>
       <td>${esc(e.email)}</td>
       <td>${esc(e.phone) || "-"}</td>
       <td>${esc((e.message || "").substring(0, 50))}...</td>
+=======
+      <td><strong>${e.name}</strong></td>
+      <td>${e.email}</td>
+      <td>${e.phone || "-"}</td>
+      <td>${(e.message || "").substring(0, 50)}...</td>
+>>>>>>> a829100b396a3275704ae0fe9760ec72fdca557a
       <td>
         <button class="btn-sm btn-delete" onclick="deleteEnquiry(${e.id})">Delete</button>
       </td>
@@ -513,6 +523,7 @@ function deleteEnquiry(id) {
   renderDashboard();
 }
 
+<<<<<<< HEAD
 // ========== ADMISSION QUERIES ==========
 
 function renderAdmissionQueriesTable() {
@@ -646,13 +657,18 @@ function esc(str) {
     .replace(/"/g, "&quot;");
 }
 
+=======
+>>>>>>> a829100b396a3275704ae0fe9760ec72fdca557a
 // ========== DASHBOARD ==========
 
 function renderDashboard() {
   const d = currentData;
   const enquiries = JSON.parse(localStorage.getItem("priyam_enquiries") || "[]");
+<<<<<<< HEAD
   const queries = JSON.parse(localStorage.getItem("priyam_admission_queries") || "[]");
   const applications = JSON.parse(localStorage.getItem("priyam_admissions") || "[]");
+=======
+>>>>>>> a829100b396a3275704ae0fe9760ec72fdca557a
 
   document.getElementById("dash-stats").innerHTML = `
     <div class="dash-stat">
@@ -664,6 +680,7 @@ function renderDashboard() {
       <div class="lbl">News & Events</div>
     </div>
     <div class="dash-stat">
+<<<<<<< HEAD
       <div class="num">${applications.length}</div>
       <div class="lbl">Online Admissions</div>
     </div>
@@ -674,10 +691,19 @@ function renderDashboard() {
     <div class="dash-stat">
       <div class="num">${enquiries.length}</div>
       <div class="lbl">Contact Enquiries</div>
+=======
+      <div class="num">${d.gallery?.images?.length || 0}</div>
+      <div class="lbl">Gallery Items</div>
+    </div>
+    <div class="dash-stat">
+      <div class="num">${enquiries.length}</div>
+      <div class="lbl">Enquiries</div>
+>>>>>>> a829100b396a3275704ae0fe9760ec72fdca557a
     </div>
   `;
 
   const recent = document.getElementById("recent-enquiries");
+<<<<<<< HEAD
   const recentItems = [];
 
   applications.slice(0, 3).forEach(a => {
@@ -716,6 +742,15 @@ function renderDashboard() {
         <strong style="margin-left:8px;">${esc(item.name)}</strong>
         <span style="color:#64748b; font-size:0.85rem;"> — ${new Date(item.date).toLocaleDateString("en-IN")}</span>
         <br><small style="color:#64748b">${esc(item.detail)}</small>
+=======
+  if (enquiries.length === 0) {
+    recent.innerHTML = "<p style='color:#64748b'>No enquiries yet.</p>";
+  } else {
+    recent.innerHTML = enquiries.slice(0, 5).map(e => `
+      <div style="padding:12px 0; border-bottom:1px solid #e2e8f0;">
+        <strong>${e.name}</strong> (${e.email}) — ${new Date(e.date).toLocaleDateString("en-IN")}
+        <br><small style="color:#64748b">${(e.message || "").substring(0, 80)}...</small>
+>>>>>>> a829100b396a3275704ae0fe9760ec72fdca557a
       </div>
     `).join("");
   }
